@@ -1,0 +1,101 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const fs = require("node:fs");
+const context = vm.createContext({
+  document: { addEventListener() {} },
+  URL,
+  console,
+});
+vm.runInContext(fs.readFileSync("src/app.js", "utf8"), context);
+const fixture = (overrides = {}) => ({
+  id: "md-1",
+  matchday: 1,
+  opponent: "Test United",
+  date: "2025-01-10",
+  type: "Friendly",
+  status: "played",
+  verified: true,
+  instagramUrl: "https://www.instagram.com/p/Example1/",
+  ...overrides,
+});
+
+test("archive excludes unverified, announced-only, and unsourced matches", () => {
+  assert.equal(
+    typeof context.prepareMatches,
+    "function",
+    "archive validation is available",
+  );
+  const result = context.prepareMatches([
+    fixture(),
+    fixture({ id: "draft", verified: false }),
+    fixture({ id: "upcoming", status: "upcoming" }),
+    fixture({ id: "bad-source", instagramUrl: "https://example.com/p/a" }),
+    fixture({ id: "bad-date", date: "unknown" }),
+  ]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].id, "md-1");
+});
+test("archive sorts by match date, newest first, and handles invalid payloads", () => {
+  assert.equal(
+    typeof context.prepareMatches,
+    "function",
+    "archive validation is available",
+  );
+  const result = context.prepareMatches([
+    fixture(),
+    fixture({ id: "md-2", date: "2025-02-01" }),
+  ]);
+  assert.equal(result[0].id, "md-2");
+  assert.equal(context.prepareMatches(null).length, 0);
+});
+test("search finds MD number and opponent while combining competition filter", () => {
+  assert.equal(
+    typeof context.filterMatches,
+    "function",
+    "match search is available",
+  );
+  const matches = [
+    fixture(),
+    fixture({ id: "md-12", matchday: 12, opponent: "City FC", type: "Cup" }),
+  ];
+  assert.equal(context.filterMatches(matches, "md 12", "all")[0].id, "md-12");
+  assert.equal(context.filterMatches(matches, "CITY", "cup").length, 1);
+  assert.equal(context.filterMatches(matches, "CITY", "friendly").length, 0);
+});
+test("malformed fields and invalid calendar dates cannot break archive rendering", () => {
+  const result = context.prepareMatches([
+    fixture({ type: { name: "Cup" } }),
+    fixture({ matchday: {} }),
+    fixture({ date: "2025-02-30" }),
+    fixture(),
+  ]);
+  assert.equal(result.length, 1);
+});
+
+test("every route uses the concise Muzzy FC browser title", () => {
+  assert.equal(typeof context.getPageTitle, "function");
+  assert.equal(context.getPageTitle("home"), "Muzzy FC");
+  assert.equal(context.getPageTitle("collections"), "Muzzy FC");
+  assert.equal(context.getPageTitle("about"), "Muzzy FC");
+});
+
+test("internal route links resolve even when the current hash is unchanged", () => {
+  assert.equal(typeof context.getInternalRoute, "function");
+  assert.equal(context.getInternalRoute("#home"), "home");
+  assert.equal(context.getInternalRoute("#collections"), "collections");
+  assert.equal(
+    context.getInternalRoute("https://www.instagram.com/muzzyfc/"),
+    null,
+  );
+});
+
+test("hero identity uses the LXVIII backdrop and navigation has a rounded shell", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const css = fs.readFileSync("src/styles.css", "utf8");
+
+  assert.match(html, /class="hero-roman"[^>]*>LXVIII</);
+  assert.doesNotMatch(html, /class="hero-orbit"/);
+  assert.match(css, /\.hero-roman\s*{/);
+  assert.match(css, /\.header-inner\s*{[^}]*border-radius:/s);
+});
