@@ -243,6 +243,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("match-count").textContent =
       `${filtered.length} ${filtered.length === 1 ? "match" : "matches"}`;
     document.getElementById("archive-empty").hidden = filtered.length > 0;
+    document.getElementById("clear-archive-filters").hidden =
+      !search.value && competition === "all" && sort.value === "newest";
     const noMatches = matches.length === 0;
     document.getElementById("empty-title").textContent = noMatches
       ? loadFailed
@@ -268,15 +270,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       render();
     }),
   );
-  document.getElementById("reset-filters").addEventListener("click", () => {
+  function clearFilters() {
     search.value = "";
+    sort.value = "newest";
     competition = "all";
     filterButtons.forEach((item) =>
       item.setAttribute("aria-pressed", String(item.dataset.filter === "all")),
     );
     render();
-    search.focus();
-  });
+    search.focus({ preventScroll: true });
+  }
+  document
+    .getElementById("reset-filters")
+    .addEventListener("click", clearFilters);
+  document
+    .getElementById("clear-archive-filters")
+    .addEventListener("click", clearFilters);
   try {
     const response = await fetch("src/data/matches.json");
     if (!response.ok) throw new Error("Match archive request failed");

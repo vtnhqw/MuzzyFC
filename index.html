@@ -9,9 +9,11 @@
       content="Muzzy FC. Follow the club, explore our matchdays, and find us on Instagram @muzzyfc."
     />
     <title>Muzzy FC</title>
+    <script src="src/scroll.js"></script>
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
     <link rel="stylesheet" href="src/styles.css" />
     <link rel="stylesheet" href="src/refinements.css" />
+    <link rel="stylesheet" href="src/brand.css" />
     <script src="src/app.js" defer></script>
     <script src="src/merch.js" defer></script>
     <script src="src/motion.js" defer></script>
@@ -82,7 +84,7 @@
       <section id="home" class="page-view" aria-labelledby="home-heading">
         <div class="container hero">
           <div class="hero-copy">
-            <p class="eyebrow">● &nbsp; MUZZY FOOTBALL CLUB</p>
+            <p class="eyebrow">MUZZY FOOTBALL CLUB</p>
             <h1 id="home-heading">
               For the love of <span class="outline-text">the game.</span>
             </h1>
@@ -224,7 +226,17 @@
               ><button data-filter="league" aria-pressed="false">League</button
               ><button data-filter="cup" aria-pressed="false">Cup</button>
             </div>
-            <p id="match-count" class="muted" aria-live="polite"></p>
+            <div class="archive-result-actions">
+              <button
+                type="button"
+                id="clear-archive-filters"
+                class="clear-filters"
+                hidden
+              >
+                Clear filters
+              </button>
+              <p id="match-count" class="muted" aria-live="polite"></p>
+            </div>
           </div>
           <div id="matches-grid" class="matches-grid"></div>
           <div id="archive-empty" class="empty-state" hidden>
@@ -279,10 +291,10 @@
               src="src/assets/merch/jersey-concept.svg"
               width="600"
               height="600"
-              alt="Illustrated concept of a black Muzzy FC jersey with white trim and pinstripes"
+              alt="Illustrated Muzzy FC jersey concept with forest-green shoulders and a black body"
             />
             <div class="merch-art-caption">
-              <span>THE MATCHDAY JERSEY</span><span>CONCEPT / BLACK</span>
+              <span>THE MATCHDAY JERSEY</span><span>CONCEPT / FOREST</span>
             </div>
           </div>
         </div>
@@ -344,7 +356,7 @@
                 <span class="product-label">CONCEPT</span
                 ><img
                   src="src/assets/merch/jersey-concept.svg"
-                  alt="Illustrated black jersey concept with white trim"
+                  alt="Illustrated black jersey concept with forest-green shoulders and collar"
                   width="600"
                   height="600"
                   loading="lazy"
@@ -356,12 +368,15 @@
                 <p class="product-category">APPAREL</p>
                 <h3>The Matchday Jersey</h3>
                 <p class="product-description">
-                  Pinstripes, contrast trim, and the club at heart.
+                  Forest-green shoulders. A black foundation. The club at heart.
                 </p>
                 <div class="product-meta">
                   <span class="colour-label"
-                    ><span class="colour-swatch" aria-hidden="true"></span>Black
-                    / chalk</span
+                    ><span
+                      class="colour-swatch forest"
+                      aria-hidden="true"
+                    ></span
+                    >Forest / black</span
                   ><button
                     class="text-link"
                     type="button"
@@ -643,20 +658,14 @@
               draggable="false"
             /><span>MUZZY FC<small>SIXTYEIGHT ~ LXVIII ~</small></span></a
           >
-          <h2>For the love<br />of the game.</h2>
-          <p>One club. Shared moments.<br />On the pitch and beyond.</p>
         </div>
         <nav class="footer-explore" aria-label="Footer navigation">
-          <h3>Explore</h3>
           <a href="#home" data-route="home">Home</a
           ><a href="#collections" data-route="collections">Matchdays</a
-          ><a href="#merch" data-route="merch"
-            >Merch <span class="footer-preview-tag">Preview</span></a
+          ><a href="#merch" data-route="merch">Merch </a
           ><a href="#about" data-route="about">The club</a>
         </nav>
         <div class="footer-connect">
-          <h3>Stay close to the club</h3>
-          <p>Matchday moments, club updates,<br />and everything in between.</p>
           <a
             class="social-icon-link"
             aria-label="Muzzy FC on Instagram (opens in new tab)"
@@ -687,15 +696,10 @@
                 stroke="none"
               /></svg
           ></a>
-          <p class="footer-contact-note">
-            For friendlies, collaborations, and enquiries, reach us on
-            Instagram.
-          </p>
         </div>
       </div>
       <div class="container footer-bottom">
         <span>© <span id="year">2026</span> Muzzy FC</span
-        ><span class="footer-signoff">SIXTYEIGHT. ONE IDENTITY.</span
         ><button
           type="button"
           class="back-to-top"
