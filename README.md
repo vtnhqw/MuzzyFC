@@ -60,3 +60,15 @@ Tests exercise archive verification, source validation, date sorting, and combin
 
 Contact links go directly to the club’s Instagram profile; there is no email submission backend or simulated contact form.
 # MuzzyFC
+
+## Merch preview and UI refinements
+
+The **Merch** tab (`#merch`) is a collection preview with three original apparel/accessory concept illustrations. Filter by category, open a concept detail dialog, or follow the club on Instagram. The artwork is illustrative: there are no confirmed products, prices, stock, release dates, checkout, or purchase actions. Replace the concepts with verified product information before offering real merchandise.
+
+`src/merch.js` manages filters and native detail dialogs. `src/refinements.css` adds the storefront styling, responsive navigation, larger control text, and dark native scrollbars. A stable root scrollbar gutter prevents the page width from jumping between routes; browsers without gutter support get an always-reserved scrollbar fallback. Scrolling remains native, with keyboard access and reduced-motion preferences preserved.
+
+Run through Home → Matchdays → Merch → The club on desktop and mobile. On Merch, check category filters, all three detail views, Escape/close buttons, restored keyboard focus, and FAQ disclosure controls. Test with the operating system's “always show scrollbars” setting to verify width stability. Native dialog focus trapping and visual layout require a real browser; DOM-only tests cannot verify these browser features.
+
+**No build tools are required.** Keep using Live Server (`http://127.0.0.1:5500/index.html#merch`) or the Python server described above.
+
+Instagram links in the header/footer use accessible SVG icons. Hover colors are paired explicitly to keep text/icons readable. `src/motion.js` animates native FAQ expansion/collapse with rapid-toggle handling; the mobile menu fades and collapses while closed links are inert. Product dialogs animate on open/close and keep native Escape and focus behavior. Motion is skipped when reduced motion is requested.

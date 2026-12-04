@@ -99,3 +99,10 @@ test("hero identity uses the LXVIII backdrop and navigation has a rounded shell"
   assert.match(css, /\.hero-roman\s*{/);
   assert.match(css, /\.header-inner\s*{[^}]*border-radius:/s);
 });
+
+test("Merch is a navigable route alongside existing club pages", () => {
+  assert.equal(context.getInternalRoute("#merch"), "merch");
+  assert.equal(context.getInternalRoute("#about"), "about");
+  assert.equal(context.getInternalRoute("#unknown"), null);
+  assert.equal(context.getPageTitle("merch"), "Muzzy FC");
+});

@@ -67,7 +67,9 @@ function getPageTitle() {
 function getInternalRoute(href) {
   if (typeof href !== "string" || !href.startsWith("#")) return null;
   const route = href.slice(1);
-  return ["home", "collections", "about"].includes(route) ? route : null;
+  return ["home", "collections", "merch", "about"].includes(route)
+    ? route
+    : null;
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -81,13 +83,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   let competition = "all";
   let loadFailed = false;
 
+  const desktopNavigation = window.matchMedia("(min-width: 861px)");
   function closeMenu() {
+    nav.inert = !desktopNavigation.matches;
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
   }
   function route(focus = false) {
     const page = location.hash.slice(1) || "home";
-    const validPage = ["home", "collections", "about"].includes(page)
+    const validPage = ["home", "collections", "merch", "about"].includes(page)
       ? page
       : "home";
     if (page !== validPage && page !== "main-content")
@@ -109,6 +113,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   toggle.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
+    nav.inert = !open && !desktopNavigation.matches;
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
   });
@@ -129,8 +134,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     // when its mobile link is hidden by closing the menu.
     if (wasOpen) main.focus({ preventScroll: true });
   });
-  window.matchMedia("(min-width: 721px)").addEventListener("change", closeMenu);
+  desktopNavigation.addEventListener("change", closeMenu);
   document.addEventListener("click", (event) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const targetRoute = getInternalRoute(link.getAttribute("href"));
@@ -138,6 +151,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     event.preventDefault();
     if (location.hash === `#${targetRoute}`) route(true);
     else location.hash = targetRoute;
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      toggle.getAttribute("aria-expanded") === "true" &&
+      !event.target.closest(".site-header")
+    )
+      closeMenu();
   });
   window.addEventListener("hashchange", () => route(true));
   document.querySelector(".skip-link").addEventListener("click", (event) => {
