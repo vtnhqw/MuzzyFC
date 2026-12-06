@@ -174,7 +174,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     return node;
   }
   function externalLink(label, url) {
-    const link = element("a", "text-link", `${label} ↗`);
+    const link = element("a", "text-link");
+    const arrow = element("span", "link-arrow", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    link.append(element("span", "link-label", label), arrow);
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";

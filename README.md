@@ -71,4 +71,6 @@ Run through Home → Matchdays → Merch → The club on desktop and mobile. On 
 
 **No build tools are required.** Keep using Live Server (`http://127.0.0.1:5500/index.html#merch`) or the Python server described above.
 
+The page shell uses a viewport-height flex column so the footer stays at the bottom on short views without a hard-coded footer-height estimate. Check short pages at tall desktop sizes and narrow mobile sizes, including with JavaScript disabled. The homepage primary action currently opens Instagram while the verified match archive is empty. The hero crest is capped at its source resolution; a genuine higher-resolution crest and verified club photography are still needed.
+
 Instagram links in the header/footer use accessible SVG icons. Hover colors are paired explicitly to keep text/icons readable. `src/motion.js` animates native FAQ expansion/collapse with rapid-toggle handling; the mobile menu fades and collapses while closed links are inert. Product dialogs animate on open/close and keep native Escape and focus behavior. Motion is skipped when reduced motion is requested.
