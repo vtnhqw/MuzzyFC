@@ -249,6 +249,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("clear-archive-filters").hidden =
       !search.value && competition === "all" && sort.value === "newest";
     const noMatches = matches.length === 0;
+    document.querySelector(".archive-controls").hidden = noMatches;
+    document.querySelector(".archive-toolbar").hidden = noMatches;
     document.getElementById("empty-title").textContent = noMatches
       ? loadFailed
         ? "The archive couldn’t load."
@@ -300,26 +302,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   render();
   const featured = document.getElementById("featured-match-container");
-  if (matches.length) featured.replaceChildren(matchCard(matches[0], true));
-  else {
-    const teaser = element("div", "archive-teaser");
-    const mark = element("div", "teaser-mark", "LXVIII");
-    mark.setAttribute("aria-hidden", "true");
-    const copy = element("div", "teaser-copy");
-    copy.append(
-      element("p", "eyebrow", "MATCHDAYS · MOMENTS · MUZZY"),
-      element("h3", "", "The story continues on Instagram."),
-      element(
-        "p",
-        "",
-        "Our matchday archive is being put together. Find the club’s original posts, photos, and moments on @muzzyfc.",
-      ),
-      externalLink(
-        "Explore the club’s posts",
-        "https://www.instagram.com/muzzyfc/",
-      ),
-    );
-    teaser.append(mark, copy);
-    featured.replaceChildren(teaser);
+  if (matches.length) {
+    featured.replaceChildren(matchCard(matches[0], true));
+    featured.closest("section").hidden = false;
   }
 });

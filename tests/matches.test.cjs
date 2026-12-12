@@ -90,14 +90,15 @@ test("internal route links resolve even when the current hash is unchanged", () 
   );
 });
 
-test("hero identity uses the LXVIII backdrop and navigation has a rounded shell", () => {
+test("homepage has club artwork and direct links to each section", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  const css = fs.readFileSync("src/styles.css", "utf8");
-
-  assert.match(html, /class="hero-roman"[^>]*>LXVIII</);
-  assert.doesNotMatch(html, /class="hero-orbit"/);
-  assert.match(css, /\.hero-roman\s*{/);
-  assert.match(css, /\.header-inner\s*{[^}]*border-radius:/s);
+  const css = fs.readFileSync("src/club.css", "utf8");
+  assert.match(css, /url\(assets\/club-flag\.jpg\)/);
+  assert.ok(fs.existsSync("src/assets/club-flag.jpg"));
+  const links = html.match(/<nav class="container club-links"[\s\S]*?<\/nav>/)[0];
+  for (const route of ["collections", "merch", "about"]) {
+    assert.ok(links.includes('href="#' + route + '"'));
+  }
 });
 
 test("Merch is a navigable route alongside existing club pages", () => {

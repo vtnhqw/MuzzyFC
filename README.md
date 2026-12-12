@@ -1,6 +1,6 @@
 # Muzzy FC
 
-A responsive club website with Home, Matchdays, and The Club views, built with plain HTML, CSS, and JavaScript. No build step or dependencies required.
+A responsive club website with Home, Matchdays, Merch, and The Club views, built with plain HTML, CSS, and JavaScript. No build step or dependencies required.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ Open http://localhost:8080. Use a local server: opening `index.html` directly pr
 
 The white monogram in `src/assets/muzzy_instagram_profile.jpg` was downloaded from the public metadata of https://www.instagram.com/muzzyfc/. It is the exact supplied 100×100 image; replace it with a higher-resolution original when available. The profile name and bio (`sixtyeight ~LXVIII~`) were verified from that page.
 
-Instagram did not provide the post feed and returned a login requirement. **No match posts have been imported.** The old sample matches, players, stadium, founding date, and contact email have been removed from the website. Legacy sample images remain on disk but are not displayed. The site uses an original CSS pitch illustration instead of unverified photographs.
+Instagram did not provide the post feed and returned a login requirement. **No match posts have been imported.** The old sample matches, players, stadium, founding date, and contact email have been removed from the website. The homepage flag is AI-generated artwork based on the club monogram. It does not document a match.
 
 The archive starts empty. It does not automatically sync with Instagram. Add verified played matches to `src/data/matches.json`. Verify captions/results and images against the original club posts; an MD announcement alone does not prove the match was played.
 
