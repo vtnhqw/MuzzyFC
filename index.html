@@ -12,7 +12,7 @@
     <script src="src/theme.js"></script>
     <script src="src/scroll.js"></script>
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
-    <link rel="stylesheet" href="src/club.css?v=20261216-15" />
+    <link rel="stylesheet" href="src/club.css?v=20261216-18" />
     <script src="src/app.js" defer></script>
     <script src="src/merch.js" defer></script>
   </head>
@@ -21,7 +21,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#home" aria-label="Muzzy FC home">
-          <img src="src/assets/muzzy_instagram_profile.jpg" alt="" width="36" height="36" />
+          <img src="src/assets/muzzy_instagram_profile.webp" alt="" width="36" height="36" />
           Muzzy FC
         </a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">
@@ -63,7 +63,7 @@
               <p class="eyebrow">Muzzy Football Club</p>
               <h1 id="home-heading">For the love <span>of the game.</span></h1>
             </div>
-            <img class="hero-team" src="src/assets/muzzy-team.jpg"
+            <img class="hero-team" src="src/assets/muzzy-team.webp"
               width="1522" height="1016" fetchpriority="high"
               alt="Muzzy FC players celebrating together under the floodlights">
           </div>
@@ -152,9 +152,9 @@
             </a>
           </div>
           <button class="shirt-photo" aria-haspopup="dialog">
-            <img src="src/assets/merch/second-front.jpg" width="1254" height="1254" loading="lazy"
+            <img src="src/assets/merch/second-front.webp" width="1254" height="1254" loading="lazy"
               alt="Front of the second shirt with black stripes, red piping and centred club crest" />
-            <img src="src/assets/merch/second-back.jpg" width="1254" height="1254" loading="lazy" hidden
+            <img src="src/assets/merch/second-back.webp" width="1254" height="1254" loading="lazy" hidden
               alt="White back of the second shirt with Muzzy FC and number 20 in black" />
             <span class="zoom">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -182,9 +182,9 @@
             </a>
           </div>
           <button class="shirt-photo" aria-haspopup="dialog">
-            <img src="src/assets/merch/home-front.jpg" width="1254" height="1254" loading="lazy"
+            <img src="src/assets/merch/home-front.webp" width="1254" height="1254" loading="lazy"
               alt="Front of the forest green and black home shirt under a green spotlight" />
-            <img src="src/assets/merch/home-back.jpg" width="1254" height="1254" loading="lazy" hidden
+            <img src="src/assets/merch/home-back.webp" width="1254" height="1254" loading="lazy" hidden
               alt="Back of the home shirt with number 13 above Muzzy FC" />
             <span class="zoom">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -205,7 +205,7 @@
             <p>For friendlies, collaborations or club enquiries, message us on Instagram.</p>
             <a class="button" href="https://www.instagram.com/muzzyfc/">Contact @muzzyfc</a>
           </div>
-          <img src="src/assets/muzzy-team.jpg"
+          <img src="src/assets/muzzy-team.webp"
             alt="Muzzy FC players looking up through a spray of water on the floodlit pitch"
             width="1522" height="1016" loading="lazy" />
         </div>
@@ -213,9 +213,13 @@
     </main>
     <dialog id="merch-dialog" aria-label="Shirt close-up">
       <form method="dialog">
-        <button aria-label="Close shirt preview" autofocus>×</button>
+        <button aria-label="Close shirt preview" autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
       </form>
-      <div id="merch-dialog-art"></div>
+      <div id="merch-dialog-art" aria-live="polite"></div>
     </dialog>
     <footer class="container">
       <span>© <span id="year"></span> Muzzy FC</span>

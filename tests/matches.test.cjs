@@ -97,7 +97,7 @@ test("homepage shows the team and club links without merch promotion", () => {
   assert.doesNotMatch(css + html, /club-flag[.]jpg/);
   const links = html.match(/<nav class="container club-links"[\s\S]*?<\/nav>/)[0];
   const home = html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
-  assert.match(home, /muzzy-team[.]jpg/);
+  assert.match(home, /muzzy-team[.]webp/);
   assert.doesNotMatch(home, /#merch|assets\/merch/);
   for (const route of ["collections", "about"]) {
     assert.ok(links.includes('href="#' + route + '"'));

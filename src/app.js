@@ -134,6 +134,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   route();
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // Enhance sections once as they enter the viewport. Content stays visible
+  // before observation and when the browser doesn't support the API.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reveals = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (!isIntersecting) continue;
+        reveals.unobserve(target);
+        if (boundingClientRect.top > window.innerHeight * 0.35) {
+          target.classList.add("reveal");
+        }
+      }
+    });
+    document.querySelectorAll(
+      ".club-links a, #home section, .shirt, .feature img, .empty-state, #matches-grid",
+    ).forEach((section) => reveals.observe(section));
+  }
+
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;

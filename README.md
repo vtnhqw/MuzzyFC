@@ -12,7 +12,7 @@ Open http://localhost:8080. Use a local server: opening `index.html` directly pr
 
 ## Club assets and content
 
-The white monogram in `src/assets/muzzy_instagram_profile.jpg` was downloaded from the public metadata of https://www.instagram.com/muzzyfc/. It is the exact supplied 100×100 image; replace it with a higher-resolution original when available. The profile name and bio (`sixtyeight ~LXVIII~`) were verified from that page.
+The white monogram in `src/assets/muzzy_instagram_profile.webp` was downloaded from the public metadata of https://www.instagram.com/muzzyfc/. It is a WebP conversion of the supplied 100×100 image; replace it with a higher-resolution original when available. The profile name and bio (`sixtyeight ~LXVIII~`) were verified from that page.
 
 Instagram did not provide the post feed and returned a login requirement. **No match posts have been imported.** The old sample matches, players, stadium, founding date, and contact email have been removed from the website.
 
@@ -53,7 +53,7 @@ Matches sort newest first. The most recent played match is featured on Home. Mat
 
 The four routes share `src/club.css`. The light palette takes its red, black and white from the second shirt. The header switch toggles dark mode and `src/theme.js` remembers the choice when local storage is available.
 
-Merch shows two shirts. The second shirt uses AI-generated studio renders based on the supplied design sheet, with MUZZY FC above the number 20. The home shirt pairs the original hanging front view with a matching generated back showing number 13. Each shirt has a front, a back and a downloadable 1080 × 1350 JPEG poster in `src/assets/merch/`. Select a view, then click the photo to enlarge it. There is no checkout.
+Merch shows two shirts. The second shirt uses AI-generated studio renders based on the supplied design sheet, with MUZZY FC above the number 20. The home shirt pairs the original hanging front view with a matching generated back showing number 13. Each shirt has a front, a back and a downloadable 1080 × 1350 JPEG poster in `src/assets/merch/`. Use the buttons or swipe horizontally to change sides. Tap the image to enlarge it, then swipe or use the arrow keys. The displayed photos use WebP, and the downloads remain JPEG. There is no checkout.
 
 ## Verification
 
@@ -65,4 +65,4 @@ node --check src/scroll.js
 node --check src/theme.js
 ```
 
-Check Home, Matchdays, Merch and The club on desktop and mobile. Verify keyboard navigation, menu dismissal, theme persistence, shirt views, poster download, close-ups, focus restoration and reduced motion. Use a local archive fixture to check the latest match, search, competition filters and sorting without publishing sample matches.
+Check Home, Matchdays, Merch and The club on desktop and mobile. Verify keyboard navigation, menu dismissal, theme persistence, shirt swipes, scroll reveals, poster download, close-ups, focus restoration and reduced motion. Use a local archive fixture to check the latest match, search, competition filters and sorting without publishing sample matches.
