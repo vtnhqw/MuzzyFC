@@ -90,13 +90,16 @@ test("internal route links resolve even when the current hash is unchanged", () 
   );
 });
 
-test("homepage has club artwork and direct links to each section", () => {
+test("homepage shows the team and club links without merch promotion", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const css = fs.readFileSync("src/club.css", "utf8");
-  assert.match(css, /url\(assets\/club-flag\.jpg\)/);
-  assert.ok(fs.existsSync("src/assets/club-flag.jpg"));
+  assert.match(html, /class="club-hero"/);
+  assert.doesNotMatch(css + html, /club-flag[.]jpg/);
   const links = html.match(/<nav class="container club-links"[\s\S]*?<\/nav>/)[0];
-  for (const route of ["collections", "merch", "about"]) {
+  const home = html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
+  assert.match(home, /muzzy-team[.]jpg/);
+  assert.doesNotMatch(home, /#merch|assets\/merch/);
+  for (const route of ["collections", "about"]) {
     assert.ok(links.includes('href="#' + route + '"'));
   }
 });

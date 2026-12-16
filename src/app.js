@@ -83,87 +83,55 @@ document.addEventListener("DOMContentLoaded", async () => {
   let competition = "all";
   let loadFailed = false;
 
-  const desktopNavigation = window.matchMedia("(min-width: 861px)");
-  function closeMenu() {
-    nav.inert = !desktopNavigation.matches;
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
+  function setMenu(open) {
+    toggle.setAttribute("aria-expanded", open);
+    nav.classList.toggle("open", open);
   }
+
   function route(focus = false) {
-    const page = location.hash.slice(1) || "home";
-    const validPage = ["home", "collections", "merch", "about"].includes(page)
-      ? page
-      : "home";
-    if (page !== validPage && page !== "main-content")
+    const page = getInternalRoute(location.hash) || "home";
+    if (location.hash && location.hash !== "#" + page)
       history.replaceState(null, "", "#home");
     document.querySelectorAll(".page-view").forEach((view) => {
-      view.hidden = view.id !== validPage;
+      view.hidden = view.id !== page;
     });
-    document.querySelectorAll("[data-route]").forEach((link) => {
-      if (link.dataset.route === validPage)
-        link.setAttribute("aria-current", "page");
+    nav.querySelectorAll("a").forEach((link) => {
+      if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    document.title = getPageTitle(validPage);
-    closeMenu();
+    document.title = getPageTitle();
+    setMenu(false);
     if (focus) {
       main.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    nav.inert = !open && !desktopNavigation.matches;
-    nav.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  });
+
+  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  window.matchMedia("(min-width: 861px)").addEventListener("change", () => setMenu(false));
   document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      toggle.getAttribute("aria-expanded") === "true"
-    ) {
-      closeMenu();
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenu(false);
       toggle.focus();
     }
   });
-  nav.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) return;
-    const wasOpen = nav.classList.contains("open");
-    closeMenu();
-    // The current route does not trigger hashchange. Keep focus visible
-    // when its mobile link is hidden by closing the menu.
-    if (wasOpen) main.focus({ preventScroll: true });
-  });
-  desktopNavigation.addEventListener("change", closeMenu);
   document.addEventListener("click", (event) => {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
+    if (!toggle.contains(event.target)) setMenu(false);
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
-    const targetRoute = getInternalRoute(link.getAttribute("href"));
-    if (!targetRoute) return;
-    event.preventDefault();
-    if (location.hash === `#${targetRoute}`) route(true);
-    else location.hash = targetRoute;
-  });
-  document.addEventListener("click", (event) => {
-    if (
-      toggle.getAttribute("aria-expanded") === "true" &&
-      !event.target.closest(".site-header")
-    )
-      closeMenu();
+    // In-page jumps should not replace the active route in browser history.
+    if (link.hash === "#main-content" || link.hash === "#merch-collection") {
+      event.preventDefault();
+      const target = document.querySelector(link.hash);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    } else if (link.hash === location.hash) {
+      event.preventDefault();
+      route(true);
+    }
   });
   window.addEventListener("hashchange", () => route(true));
-  document.querySelector(".skip-link").addEventListener("click", (event) => {
-    event.preventDefault();
-    main.focus();
-  });
   route();
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -175,20 +143,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   function externalLink(label, url) {
     const link = element("a", "text-link");
-    const arrow = element("span", "link-arrow", "↗");
-    arrow.setAttribute("aria-hidden", "true");
-    link.append(element("span", "link-label", label), arrow);
+    link.textContent = label + " ↗";
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", `${label} (opens in new tab)`);
     return link;
   }
-  function matchCard(match, featured = false) {
-    const card = element(
-      "article",
-      `match-card${featured ? " featured-match" : ""}`,
-    );
+  function matchCard(match) {
+    const card = element("article", "match-card");
     const placeholder = () =>
       element("div", "poster-placeholder", `MD ${match.matchday || "—"}`);
     if (
@@ -212,7 +175,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         `MD ${match.matchday || "—"} · ${match.type || "Matchday"} · Played`,
       ),
       element("h3", "", `Muzzy FC vs ${match.opponent}`),
-      element("p", "match-date", formatDate(match.date)),
+      element("p", "", formatDate(match.date)),
     );
     if (typeof match.score === "string" && match.score.trim())
       details.append(element("p", "match-result", match.score));
@@ -242,7 +205,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (sort.value === "oldest") filtered.reverse();
     document
       .getElementById("matches-grid")
-      .replaceChildren(...filtered.map((match) => matchCard(match)));
+      .replaceChildren(...filtered.map(matchCard));
     document.getElementById("match-count").textContent =
       `${filtered.length} ${filtered.length === 1 ? "match" : "matches"}`;
     document.getElementById("archive-empty").hidden = filtered.length > 0;
@@ -250,7 +213,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       !search.value && competition === "all" && sort.value === "newest";
     const noMatches = matches.length === 0;
     document.querySelector(".archive-controls").hidden = noMatches;
-    document.querySelector(".archive-toolbar").hidden = noMatches;
+    document.querySelector("#collections .toolbar").hidden = noMatches;
     document.getElementById("empty-title").textContent = noMatches
       ? loadFailed
         ? "The archive couldn’t load."
@@ -262,7 +225,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         : "We’re bringing the club’s played matchdays here. In the meantime, explore the original posts on Instagram."
       : "Try another opponent, MD number, or competition.";
     document.getElementById("empty-instagram").hidden = !noMatches;
-    document.getElementById("reset-filters").hidden = noMatches;
   }
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
@@ -286,9 +248,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     search.focus({ preventScroll: true });
   }
   document
-    .getElementById("reset-filters")
-    .addEventListener("click", clearFilters);
-  document
     .getElementById("clear-archive-filters")
     .addEventListener("click", clearFilters);
   try {
@@ -303,7 +262,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   render();
   const featured = document.getElementById("featured-match-container");
   if (matches.length) {
-    featured.replaceChildren(matchCard(matches[0], true));
+    featured.replaceChildren(matchCard(matches[0]));
     featured.closest("section").hidden = false;
   }
 });
