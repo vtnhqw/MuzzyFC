@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Muzzy FC. Follow the club, explore our matchdays, and find us on Instagram @muzzyfc."
     />
     <title>Muzzy FC</title>
+    <script src="src/theme.js"></script>
     <script src="src/scroll.js"></script>
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.svg" />
-    <link rel="stylesheet" href="src/club.css?v=20261216-12" />
+    <link rel="stylesheet" href="src/club.css?v=20261216-15" />
     <script src="src/app.js" defer></script>
     <script src="src/merch.js" defer></script>
   </head>
@@ -32,15 +33,26 @@
           <a href="#merch">Merch</a>
           <a href="#about">The club</a>
         </nav>
-        <a class="instagram" href="https://www.instagram.com/muzzyfc/" target="_blank"
-          rel="noopener noreferrer" aria-label="Muzzy FC on Instagram (opens in new tab)">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
-            stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-          </svg>
-        </a>
+        <div class="utilities">
+          <button class="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path class="moon" d="M21 13.1A9.2 9.2 0 0 1 10.9 3 9.2 9.2 0 1 0 21 13.1Z" />
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+              </g>
+            </svg>
+          </button>
+          <a class="instagram" href="https://www.instagram.com/muzzyfc/" target="_blank"
+            rel="noopener noreferrer" aria-label="Muzzy FC on Instagram (opens in new tab)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+              stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
@@ -121,81 +133,68 @@
           </div>
         </div>
       </section>
-      <section
-        id="merch"
-        class="page-view"
-        aria-labelledby="merch-heading"
-        hidden
-      >
-        <div class="container feature">
-          <div>
-            <p class="eyebrow">Muzzy FC Merch</p>
-            <h1 id="merch-heading">Club colours.<br />Every day.</h1>
-            <p>A first look at our jersey, tee and cap. These designs aren’t available to buy.</p>
-            <a class="button" href="#merch-collection">Explore the collection</a>
-          </div>
-          <img
-            loading="lazy"
-            src="src/assets/merch/hanging-1254.jpg"
-            srcset="src/assets/merch/hanging-720.jpg 720w, src/assets/merch/hanging-1254.jpg 1254w, src/assets/merch/hanging-3840.jpg 3840w"
-            sizes="(max-width: 760px) calc(100vw - 40px), min(50vw, 540px)"
-            width="1254"
-            height="1254"
-            alt="Black and forest green Muzzy FC matchday jersey hanging under a green spotlight"
-          />
-        </div>
-        <section class="container" id="merch-collection" tabindex="-1" aria-labelledby="collection-heading">
-          <h2 id="collection-heading">The collection</h2>
-          <div class="toolbar">
-            <div class="filter-group" role="group" aria-label="Filter merchandise concepts">
-              <button data-merch-filter="all" aria-pressed="true">All</button>
-              <button data-merch-filter="apparel" aria-pressed="false">Apparel</button>
-              <button data-merch-filter="accessories" aria-pressed="false">Accessories</button>
+      <section id="merch" class="container page-view" aria-labelledby="merch-heading" hidden>
+        <h1 id="merch-heading">Club shirts</h1>
+        <article class="shirt second" aria-labelledby="second-heading">
+          <div class="shirt-copy">
+            <p class="edition">Muzzy FC &nbsp; / &nbsp; 02</p>
+            <h2 id="second-heading">The Second <br />Shirt<span>.</span></h2>
+            <p>Black and white stripes. Red trim.<br />Our crest, front and centre.</p>
+            <div class="view-switch" role="group" aria-label="Second shirt view">
+              <button aria-pressed="true">Front</button>
+              <button aria-pressed="false">Back</button>
             </div>
-            <p id="merch-count" aria-live="polite">3 concepts</p>
+            <a class="poster" href="src/assets/merch/muzzy-fc-second-shirt.jpg" download aria-label="Download second shirt poster">
+              Download poster
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/>
+              </svg>
+            </a>
           </div>
-          <div class="merch-grid">
-            <article data-merch-category="apparel">
-              <img src="src/assets/merch/kit-1254.jpg"
-                srcset="src/assets/merch/kit-720.jpg 720w, src/assets/merch/kit-1254.jpg 1254w, src/assets/merch/kit-3840.jpg 3840w"
-                sizes="(max-width: 760px) calc(100vw - 40px), min(32vw, 360px)"
-                alt="Front and back of the black and forest green Muzzy FC jersey"
-                width="1254" height="1254" loading="lazy" />
-              <h3>Matchday Jersey</h3>
-              <p>Forest green and black, with LXVIII across the chest.</p>
-              <button aria-label="View Matchday Jersey details">View details</button>
-            </article>
-            <article data-merch-category="apparel">
-              <img src="src/assets/merch/tee-concept.svg" alt="Chalk T-shirt with a black 68"
-                width="600" height="600" loading="lazy" />
-              <h3>Sixtyeight Tee</h3>
-              <p>A chalk tee with a bold black 68.</p>
-              <button aria-label="View Sixtyeight Tee details">View details</button>
-            </article>
-            <article data-merch-category="accessories">
-              <img src="src/assets/merch/cap-concept.svg" alt="Black cap with a white 68"
-                width="600" height="600" loading="lazy" />
-              <h3>Club Cap</h3>
-              <p>A black cap with the club’s number in white.</p>
-              <button aria-label="View Club Cap details">View details</button>
-            </article>
+          <button class="shirt-photo" aria-haspopup="dialog">
+            <img src="src/assets/merch/second-front.jpg" width="1254" height="1254" loading="lazy"
+              alt="Front of the second shirt with black stripes, red piping and centred club crest" />
+            <img src="src/assets/merch/second-back.jpg" width="1254" height="1254" loading="lazy" hidden
+              alt="White back of the second shirt with Muzzy FC and number 20 in black" />
+            <span class="zoom">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>
+              </svg>
+              <span>Enlarge</span>
+            </span>
+          </button>
+        </article>
+        <article class="shirt home-kit" aria-labelledby="home-kit-heading">
+          <div class="shirt-copy">
+            <p class="edition">Muzzy FC &nbsp; / &nbsp; 01</p>
+            <h2 id="home-kit-heading">The Home <br />Shirt<span>.</span></h2>
+            <p>Forest green on black.<br />Sixtyeight in Roman numerals.</p>
+            <div class="view-switch" role="group" aria-label="Home shirt view">
+              <button aria-pressed="true">Front</button>
+              <button aria-pressed="false">Back</button>
+            </div>
+            <a class="poster" href="src/assets/merch/muzzy-fc-home-shirt.jpg" download aria-label="Download home shirt poster">
+              Download poster
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/>
+              </svg>
+            </a>
           </div>
-        </section>
-        <section class="container merch-faq" aria-labelledby="merch-faq-heading">
-          <h2 id="merch-faq-heading">Merch questions</h2>
-          <details>
-            <summary>Can I order these items?</summary>
-            <p>These are design concepts. We haven’t announced a release date or prices.</p>
-          </details>
-          <details>
-            <summary>Are the designs and sizes final?</summary>
-            <p>Designs, materials and sizing may change before release.</p>
-          </details>
-          <details>
-            <summary>Where can I get updates?</summary>
-            <p>Follow <a href="https://www.instagram.com/muzzyfc/">@muzzyfc on Instagram</a> for updates or send us a message there.</p>
-          </details>
-        </section>
+          <button class="shirt-photo" aria-haspopup="dialog">
+            <img src="src/assets/merch/home-front.jpg" width="1254" height="1254" loading="lazy"
+              alt="Front of the forest green and black home shirt under a green spotlight" />
+            <img src="src/assets/merch/home-back.jpg" width="1254" height="1254" loading="lazy" hidden
+              alt="Back of the home shirt with number 13 above Muzzy FC" />
+            <span class="zoom">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>
+              </svg>
+              <span>Enlarge</span>
+            </span>
+          </button>
+        </article>
       </section>
       <section id="about" class="page-view" aria-labelledby="club-heading" hidden>
         <div class="container feature">
@@ -212,17 +211,11 @@
         </div>
       </section>
     </main>
-    <dialog id="merch-dialog" aria-labelledby="merch-dialog-title" aria-describedby="merch-dialog-description">
+    <dialog id="merch-dialog" aria-label="Shirt close-up">
       <form method="dialog">
-        <button aria-label="Close product preview" autofocus>×</button>
+        <button aria-label="Close shirt preview" autofocus>×</button>
       </form>
       <div id="merch-dialog-art"></div>
-      <div class="dialog-copy">
-        <p class="eyebrow">Design preview</p>
-        <h2 id="merch-dialog-title"></h2>
-        <p id="merch-dialog-description"></p>
-        <a class="button" href="https://www.instagram.com/muzzyfc/">Follow the club</a>
-      </div>
     </dialog>
     <footer class="container">
       <span>© <span id="year"></span> Muzzy FC</span>

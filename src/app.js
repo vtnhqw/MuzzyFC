@@ -121,11 +121,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     // In-page jumps should not replace the active route in browser history.
-    if (link.hash === "#main-content" || link.hash === "#merch-collection") {
+    if (link.hash === "#main-content") {
       event.preventDefault();
-      const target = document.querySelector(link.hash);
-      target.focus({ preventScroll: true });
-      target.scrollIntoView();
+      main.focus({ preventScroll: true });
+      main.scrollIntoView();
     } else if (link.hash === location.hash) {
       event.preventDefault();
       route(true);

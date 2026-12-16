@@ -51,9 +51,9 @@ Matches sort newest first. The most recent played match is featured on Home. Mat
 
 ## Design and interactions
 
-The four routes share one stylesheet, `src/club.css`. Native system fonts, black and charcoal surfaces, restrained green accents, and reduced-motion support are shared across pages. Keep the centered team image aligned with the two Home links.
+The four routes share `src/club.css`. The light palette takes its red, black and white from the second shirt. The header switch toggles dark mode and `src/theme.js` remembers the choice when local storage is available.
 
-Merch displays three concepts. The hanging jersey is the lead image, and the collection shows both sides of the kit. Responsive JPEG sizes are selected through `srcset`. The tee and cap use SVG. There is no checkout, pricing, stock or confirmed release date.
+Merch shows two shirts. The second shirt uses AI-generated studio renders based on the supplied design sheet, with MUZZY FC above the number 20. The home shirt pairs the original hanging front view with a matching generated back showing number 13. Each shirt has a front, a back and a downloadable 1080 × 1350 JPEG poster in `src/assets/merch/`. Select a view, then click the photo to enlarge it. There is no checkout.
 
 ## Verification
 
@@ -62,6 +62,7 @@ node --test tests/*.test.cjs
 node --check src/app.js
 node --check src/merch.js
 node --check src/scroll.js
+node --check src/theme.js
 ```
 
-Check Home, Matchdays, Merch and The club on desktop and mobile. Verify keyboard navigation, menu dismissal, collection filters, product previews, focus restoration, FAQ toggles and reduced motion. Use a local archive fixture to check the latest match, search, competition filters and sorting without publishing sample matches.
+Check Home, Matchdays, Merch and The club on desktop and mobile. Verify keyboard navigation, menu dismissal, theme persistence, shirt views, poster download, close-ups, focus restoration and reduced motion. Use a local archive fixture to check the latest match, search, competition filters and sorting without publishing sample matches.
